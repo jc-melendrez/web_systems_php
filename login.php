@@ -11,9 +11,11 @@ if($_SERVER["REQUEST_METHOD"] =="POST"){
     $stmt->bind_param("ss",$username,$password);
     $stmt->execute();
     $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
 
     if ($result->num_rows>0){
         $_SESSION['username']=$username;
+        $_SESSION['user_id'] = $row['tenant_id'];
         header("Location: home.php");
         exit;
     }else {
