@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 02, 2025 at 12:56 PM
+-- Generation Time: Nov 16, 2025 at 04:23 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -225,7 +225,7 @@ CREATE TABLE `django_session` (
 --
 
 INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES
-('kbb992wsuu4ovbm4mhltzhtwvapdaohz', '.eJxVjDkOwjAQAP-yNbI2jvGRkj5vsHZ94ACypTipEH9HkVJAOzOaN3jat-L3nla_RJhggMsvYwrPVA8RH1TvTYRWt3VhcSTitF3MLabX7Wz_BoV6gQlCDFY5liNqrTKOxJiTNnx1zgS0ZojIhixLPVpJqFwiNpmJZEyOjIXPF-KvODI:1vFWLf:FB04GhyZa5OLzDBlI_wY75HFNCBDbt1iaI6tEtCzXGI', '2025-11-16 11:34:15.892909');
+('1s8oupyn3zqjqgw9j9ppe1r7xwvbesaw', '.eJxVjDkOwjAQAP-yNbI2jvGRkj5vsHZ94ACypTipEH9HkVJAOzOaN3jat-L3nla_RJhggMsvYwrPVA8RH1TvTYRWt3VhcSTitF3MLabX7Wz_BoV6gQlCDFY5liNqrTKOxJiTNnx1zgS0ZojIhixLPVpJqFwiNpmJZEyOjIXPF-KvODI:1vKdvw:lWEuzTf5C3_xXxk8wXhMtDcu5TXYAWMKcghGjx7iHq4', '2025-11-30 14:40:52.057113');
 
 -- --------------------------------------------------------
 
@@ -253,7 +253,7 @@ CREATE TABLE `landlords` (
 --
 
 INSERT INTO `landlords` (`id`, `password`, `last_login`, `is_superuser`, `username`, `first_name`, `last_name`, `email`, `is_staff`, `is_active`, `date_joined`, `phone_number`) VALUES
-(1, 'pbkdf2_sha256$600000$hbrEGrCvKq9AcChmm7KszY$e/Gce3WDmtJ2UmxqIp2ECpyMgabydQkZ573f/MXfVp4=', '2025-11-02 11:34:15.889857', 0, 'saitama', '', '', 'meditrackproject20@gmail.com', 0, 1, '2025-11-02 11:34:15.198715', 'saitama');
+(1, 'pbkdf2_sha256$600000$hbrEGrCvKq9AcChmm7KszY$e/Gce3WDmtJ2UmxqIp2ECpyMgabydQkZ573f/MXfVp4=', '2025-11-16 14:40:52.053379', 0, 'saitama', '', '', 'meditrackproject20@gmail.com', 0, 1, '2025-11-02 11:34:15.198715', 'saitama');
 
 -- --------------------------------------------------------
 
@@ -310,6 +310,14 @@ CREATE TABLE `rentals` (
   `description` longtext NOT NULL,
   `image` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `rentals`
+--
+
+INSERT INTO `rentals` (`rental_id`, `title`, `property`, `price`, `status`, `landlord_id`, `date`, `description`, `image`) VALUES
+(2, 'Bahay sa bundok', 'Apartment 69', 5000.00, 'available', 1, '2025-11-02 12:20:27.481279', 'Malamok at malamig pero mura', 'images/kubo_46df4LQ.jpg'),
+(3, 'Bahay ni Isko', 'Apateu apateu', 20000.00, 'available', 1, '2025-11-02 12:22:37.973927', 'Mabanas dine, bumili ka na laang ng electric fan mo', 'images/desyerto_bahay.jpg');
 
 -- --------------------------------------------------------
 
@@ -512,7 +520,7 @@ ALTER TABLE `payments`
 -- AUTO_INCREMENT for table `rentals`
 --
 ALTER TABLE `rentals`
-  MODIFY `rental_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `rental_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `tenants`
