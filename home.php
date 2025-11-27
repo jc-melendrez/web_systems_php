@@ -22,7 +22,6 @@ $total_pending_stmt = $conn->prepare("SELECT * FROM applications WHERE tenant_id
 $total_pending_stmt->bind_param('is', $user_id, $status);
 $total_pending_stmt->execute();
 $total_pending_result = $total_pending_stmt->get_result();
-
 ?>
 
 <!DOCTYPE html>
@@ -35,8 +34,8 @@ $total_pending_result = $total_pending_stmt->get_result();
 <style>
 body {
     margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #f4f7f9;
+    background: #eef2f5;
+    font-family: 'Segoe UI', sans-serif;
     color: #333;
 }
 
@@ -46,141 +45,135 @@ body {
 }
 
 .sidebar {
-    width: 220px;
-    background: #2c3e50;
+    width: 230px;
+    background: #1f2d3d;
     color: #fff;
+    padding: 30px 18px;
     display: flex;
     flex-direction: column;
-    padding: 30px 15px;
 }
 
 .sidebar h2 {
-    font-size: 20px;
-    margin-bottom: 25px;
+    font-size: 22px;
     font-weight: 700;
+    margin-bottom: 30px;
+    text-align: center;
 }
 
 .sidebar a {
+    color: #cfd8dc;
     text-decoration: none;
-    color: #fff;
-    padding: 12px 10px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    display: block;
-    transition: background 0.2s;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: 0.2s;
+    font-size: 15px;
 }
 
 .sidebar a:hover {
-    background: #34495e;
+    background: #2f3f52;
+    color: #fff;
 }
 
 .main {
     flex: 1;
-    padding: 30px 25px;
-}
-
-.header {
-    margin-bottom: 30px;
+    padding: 30px;
 }
 
 .header h1 {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 32px;
     margin: 0;
+    color: #1f2d3d;
 }
 
-.header .subtitle {
+.subtitle {
     font-size: 16px;
-    opacity: 0.7;
-    margin-top: 5px;
-    color: #5d6d7e;
+    color: #607d8b;
+    margin-top: 6px;
+    margin-bottom: 25px;
 }
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-    margin-bottom: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
 }
 
 .feature-card {
-    background: #ffffff;
-    padding: 25px 15px;
-    border-radius: 12px;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    background: #fff;
+    border-radius: 18px;
+    padding: 25px 20px;
     text-align: center;
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
 }
 
 .feature-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
 }
 
 .feature-card h2 {
-    font-size: 28px;
-    margin: 0 0 8px 0;
-    color: #2c3e50;
+    font-size: 30px;
+    margin: 0;
+    color: #1f2d3d;
 }
 
 .feature-card p {
-    margin: 0;
-    font-size: 14px;
-    color: #7f8c8d;
+    font-size: 15px;
+    color: #607d8b;
+    margin-top: 6px;
 }
 
 .listings-title {
     font-size: 22px;
     font-weight: 700;
-    margin-bottom: 20px;
-    color: #2c3e50;
+    color: #1f2d3d;
+    margin-bottom: 18px;
 }
 
 .rentals-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 22px;
 }
 
 .rental-card {
-    background: #ffffff;
-    border-radius: 15px;
+    background: #fff;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
 }
 
 .rental-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
 }
 
 .rental-card img {
     width: 100%;
     height: 200px;
     object-fit: cover;
-    border-bottom: 1px solid #eee;
 }
 
 .rental-info {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
+    padding: 18px;
 }
 
-.rental-title {
-    font-size: 17px;
+.rental-title a {
+    font-size: 19px;
     font-weight: 600;
-    margin-bottom: 6px;
-    color: #34495e;
+    color: #1f2d3d;
+    text-decoration: none;
+}
+.rental-title a:hover {
+    text-decoration: underline;
 }
 
 .rental-price {
-    font-size: 15px;
-    font-weight: 500;
+    font-size: 16px;
     color: #7f8c8d;
+    margin-top: 6px;
 }
 
 @media (max-width: 900px) {
@@ -191,32 +184,34 @@ body {
         width: 100%;
         flex-direction: row;
         overflow-x: auto;
-        padding: 15px;
+        padding: 18px;
     }
     .sidebar a {
-        margin: 0 10px 0 0;
+        margin-right: 12px;
+        margin-bottom: 0;
     }
     .main {
-        padding: 20px;
+        padding: 22px;
     }
 }
 </style>
 </head>
+
 <body>
 
 <div class="dashboard">
 
 <div class="sidebar">
-    <h2>EasyRentals</h2>
+    <h2><a href="home.php" style="display:block; color:inherit; text-decoration:none; font-size: 23px">EasyRentals</a></h2>
     <a href="browse_rentals.php">Browse Rentals</a>
     <a href="my_applications.php">My Applications</a>
-    <a href="#">Profile</a>
-    <a href="#">Logout</a>
+    <a href="profile.php">Profile</a>
+    <a href="logout.php">Logout</a>
 </div>
 
 <div class="main">
     <div class="header">
-        <h1>Welcome, <?php echo htmlspecialchars($user_name); ?> 👋</h1>
+        <h1>Welcome, <?php echo htmlspecialchars($user_name); ?>!</h1>
         <div class="subtitle">Your dashboard at a glance</div>
     </div>
 
@@ -225,10 +220,12 @@ body {
             <h2><?php echo $result->num_rows;?></h2>
             <p>Total Rentals</p>
         </div>
+
         <div class="feature-card">
             <h2><?php echo $user_total_applications_result->num_rows;?></h2>
             <p>Applications</p>
         </div>
+
         <div class="feature-card">
             <h2><?php echo $total_pending_result->num_rows;?></h2>
             <p>Pending</p>
@@ -236,20 +233,29 @@ body {
     </div>
 
     <div class="listings-title">Latest Rentals</div>
+
     <div class="rentals-grid">
         <?php 
+        $count = 0;
         while($row = $result->fetch_assoc()){
+            $count += 1;
             $price = number_format($row['price'], 0);
             echo "<div class='rental-card'>
-                <img src='http://127.0.0.1:8000/media/".$row['image']."' alt='Property Picture'>
-                <div class='rental-info'>
-                    <div class='rental-title'>". $row['title'] ."</div>
-                    <div class='rental-price'>₱". $price ." / month</div>
-                </div>
-            </div>";
+                    <img src='http://127.0.0.1:8000/media/".$row['image']."' alt='Property Picture'>
+                    <div class='rental-info'>
+                        <div class='rental-title'>
+                            <a href='view_rental.php?id=".$row['rental_id']."'>
+                                ".$row['title']."
+                            </a>
+                        </div>
+                        <div class='rental-price'>₱".$price." / month</div>
+                    </div>
+                </div>";
+            if($count > 4) break;
         }
         ?>
     </div>
+
 </div>
 
 </div>
